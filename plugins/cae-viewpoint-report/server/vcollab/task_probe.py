@@ -10,6 +10,9 @@ def main():
     for p in JOB.get("probes", []):
         r, i, d = p["result"], p.get("instance", ""), p.get("derived", "")
         call("set", V.xSetCAEResult, m, r, i, d)
+        # xCAEProbeID toggles: probing an ID that already has a label removes it and returns
+        # no value, so clear labels before every probe (same node, different result).
+        call("del", V.xDeleteAllProbeLabels, "")
         v = call("probe", V.xCAEProbeID, m, p.get("part", ""), int(p["id"]), r, i, d)
         exp = p.get("expected")
         rec = dict(p)

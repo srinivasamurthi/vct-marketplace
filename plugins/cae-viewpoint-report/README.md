@@ -40,7 +40,9 @@ MCP tools: `vp_env_check`, `vp_cae_info`, `vp_translate`, `vp_extract_model`, `v
   VCollab plugin). It starts the small MCP server, which uses only the Python standard library.
 - Claude Code, or Cowork sessions that run on your computer.
 - VCollabPro.exe is found automatically under `C:\Program Files\VCollab\<version>\VCollabPro64\`.
-  Set the **VCollab installation folder** setting (or env `VCOLLABPRO_EXE`) to override.
+  To override, set the Windows environment variable `VCOLLAB_DIR` (install root) or `VCOLLABPRO_EXE`.
+  (0.2.3: the plugin no longer declares a user setting, because Claude desktop builds without
+  plugin-settings support refuse to start a server that has one: `user_config_unsupported`.)
 
 ## How it works
 0. **Native input** is converted automatically: `vp_cae_info` runs VMoveCAE **CaeInfo** (parts,

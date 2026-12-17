@@ -429,12 +429,20 @@ def main():
                 call("fitwin", V.xFitWindowViewEx, 0.10, 0.16, 0.53, 0.97, 1)
             else:
                 call("fit", V.xFitView)
-            # probes
+            # probes (xCAEProbeID toggles a label: probing the same ID twice removes it)
+            probed = set()
             for pr in vp.get("probes") or []:
                 if pr.get("type") == "minmax_label":
                     call("minmaxon", V.xShowCAEFrameMinMaxLabels, m, True)
                     rec["minmax_label"] = True
                     continue
+                key = (pr.get("part", ""), int(pr["id"]))
+                if key in probed:
+                    rec["probes"].append({"id": pr["id"], "part": pr.get("part"), "value": None,
+                                          "expected": pr.get("expected_cax"),
+                                          "status": "SKIPPED (same ID already probed in this viewpoint)"})
+                    continue
+                probed.add(key)
                 pres = pr.get("result", rname)
                 pder = resolve_derived(m, pres, pr.get("derived", r.get("derived", ""))) if pres else der
                 val = call("probe", V.xCAEProbeID, m, pr.get("part", ""), int(pr["id"]), pres, inst, pder)
